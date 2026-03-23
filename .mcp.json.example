@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dcoa": {
+      "command": "/path/to/uv",
+      "args": ["run", "--directory", "/path/to/dcoa-mcp", "dcoa-mcp"],
+      "env": {
+        "DCOA_HOST": "dlpxdc.co",
+        "DLPX_DC_USER": "first.last@delphix.com"
+      }
+    }
+  }
+}

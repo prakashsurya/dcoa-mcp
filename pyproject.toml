@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcoa-mcp"
+version = "0.1.0"
+description = "MCP server for DCenter on AWS"
+requires-python = ">=3.12"
+dependencies = ["mcp[cli]"]
+
+[project.scripts]
+dcoa-mcp = "dcoa_mcp.server:main"
