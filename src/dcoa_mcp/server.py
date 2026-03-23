@@ -93,6 +93,41 @@ def login(username: str, otp_code: str) -> str:
 
 
 @mcp.tool()
+def list_groups(cloud: str = "AWS") -> str:
+    """
+    List available golden image groups.
+
+    Requires a successful `login` first.
+
+    Args:
+        cloud: Cloud provider to list groups for (AWS, AZURE, GCP, OCI, IBM). Defaults to AWS.
+    """
+    cmd = _ssh_cmd("groups", "list", "--cloud", cloud, "-H")
+
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        output = ""
+        if result.stdout:
+            output += result.stdout
+        if result.stderr:
+            output += "\n[stderr]\n" + result.stderr
+        if result.returncode != 0:
+            return f"Failed to list groups (exit code {result.returncode}).\n{output}".strip()
+        return output.strip() or "No groups found."
+    except subprocess.TimeoutExpired:
+        return "Error: Command timed out after 30 seconds."
+    except FileNotFoundError:
+        return "Error: 'ssh' command not found."
+    except Exception as e:
+        return f"Error: {e}"
+
+
+@mcp.tool()
 def clone_latest(
     group: str,
     name: str,
